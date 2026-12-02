@@ -1,0 +1,5 @@
+# Design-process scratch (screenshots, decision mocks, hook cache). Keep the surface brief.
+.impeccable/*
+!.impeccable/surfaces/
+
+.DS_Store
