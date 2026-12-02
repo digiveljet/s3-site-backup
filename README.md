@@ -38,7 +38,7 @@ Most backup plugins bundle a large SDK, ask for a dozen settings and hide whethe
 
 ## Features
 
-| | |
+| Feature | What it does |
 |---|---|
 | **Everything in one run** | Database, site files and media uploads. Each one can be switched on or off. |
 | **Many providers** | Cloudflare R2 (default, including EU and FedRAMP jurisdictions), Amazon S3, Backblaze B2, Wasabi, Hetzner, UpCloud, MinIO and any other S3-compatible endpoint. |
@@ -87,7 +87,7 @@ s3://<bucket>/<your-domain>/<YYYY-MM-DD_HHMMSS UTC>/
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Lock<br/>one run at a time"] --> B["Database<br/>dump, upload, delete"]
     B --> C["Files<br/>archive, upload"]
     C --> D["manifest.json<br/>marks it complete"]
