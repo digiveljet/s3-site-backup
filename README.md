@@ -88,12 +88,10 @@ s3://<bucket>/<your-domain>/<YYYY-MM-DD_HHMMSS UTC>/
 
 ```mermaid
 flowchart LR
-    A[Lock<br/><sub>flock, one run at a time</sub>] --> B[Dump DB<br/><sub>gzip</sub>]
-    B --> C[Upload DB<br/><sub>then delete locally</sub>]
-    C --> D[Archive files<br/><sub>+ media, minus excludes</sub>]
-    D --> E[Upload files<br/><sub>64 MB parts</sub>]
-    E --> F[Write manifest.json]
-    F --> G[Prune old backups]
+    A["Lock<br/>one run at a time"] --> B["Database<br/>dump, upload, delete"]
+    B --> C["Files<br/>archive, upload"]
+    C --> D["manifest.json<br/>marks it complete"]
+    D --> E["Retention<br/>prune old backups"]
 ```
 
 - **Low disk use.** The database is uploaded and deleted locally before the files are archived, so the work folder holds about one archive at a time.
